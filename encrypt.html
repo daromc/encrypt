@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Shift Cipher</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; padding: 50px; background-color: #f4f4f9; }
+        .container { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); width: 100%; max-width: 400px; }
+        input, textarea { width: 100%; margin: 10px 0; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        label { font-weight: bold; font-size: 0.9rem; }
+        .output { background: #eef; font-weight: bold; min-height: 40px; padding: 10px; border-radius: 4px; word-break: break-all; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Basic Encryptor</h2>
+    
+    <label>Original Text:</label>
+    <textarea id="inputText" placeholder="Type your message..."></textarea>
+
+    <label>Key (Number):</label>
+    <input type="number" id="keyInput" value="1">
+
+    <label>Encrypted Result:</label>
+    <div class="output" id="resultText">Your result will appear here...</div>
+</div>
+
+<script>
+    const input = document.getElementById('inputText');
+    const keyField = document.getElementById('keyInput');
+    const output = document.getElementById('resultText');
+
+    function encrypt() {
+        const text = input.value.toLowerCase();
+        const key = parseInt(keyField.value) || 1;
+        // Shift is Key - 1 because you stated Key 1 = no change
+        const shift = (key - 1); 
+        
+        let result = "";
+
+        for (let i = 0; i < text.length; i++) {
+            let charCode = text.charCodeAt(i);
+
+            // Handle lowercase letters (a-z)
+            if (charCode >= 97 && charCode <= 122) {
+                // Calculate new position (0-25), apply shift, then wrap using Modulo 26
+                let shiftedCode = ((charCode - 97 + shift) % 26) + 97;
+                result += String.fromCharCode(shiftedCode);
+            } 
+            // Handle spaces (as your logic suggested space = 25th position)
+            else if (text[i] === " ") {
+                // For simplicity, we can treat space as a character or just keep it.
+                // Standard ciphers keep spaces, but if you want to shift them, 
+                // you'd add them to your alphabet array.
+                result += " "; 
+            } else {
+                result += text[i]; // Keep numbers/punctuation as is
+            }
+        }
+        output.innerText = result || "Your result will appear here...";
+    }
+
+    input.addEventListener('input', encrypt);
+    keyField.addEventListener('input', encrypt);
+</script>
+
+</body>
+</html>
